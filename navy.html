@@ -25,9 +25,14 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a href="index.html">HOME</a>
-      <a href="navy.html" aria-current="page">NAVY</a>
-      <a href="army.html">ARMY</a>
-      <a href="logistics.html">LOGISTICS</a>
+      <details class="dd current">
+        <summary>DIVISIONS</summary>
+        <div class="dd-menu">
+          <a href="navy.html" aria-current="page">NAVY</a>
+          <a href="army.html">ARMY</a>
+          <a href="logistics.html">LOGISTICS</a>
+        </div>
+      </details>
       <a href="payouts.html">PAYOUTS</a>
       <a class="join" href="index.html#join">JOIN</a>
     </nav>
@@ -56,21 +61,21 @@
     </div>
   </section>
 
-  <!--<section>-->
-    <!--<div class="wrap">-->
-     <!-- <h2>RANKS AND ROLES</h2>-->
+  <section>
+    <div class="wrap">
+      <h2>RANKS AND ROLES</h2>
       <!-- EDIT -->
-     <!-- <p class="note">[LIST YOUR NAVY RANKS, LEADERS AND OPEN ROLES.]</p>-->
-   <!-- </div>-->
-  <!--</section>-->
+      <p class="note">[LIST YOUR NAVY RANKS, LEADERS AND OPEN ROLES.]</p>
+    </div>
+  </section>
 
-  <!--<section>-->
-    <!--<div class="wrap">-->
-      <!--<h2>FLEET AND GEAR</h2>-->
+  <section>
+    <div class="wrap">
+      <h2>FLEET AND GEAR</h2>
       <!-- EDIT -->
-     <!-- <p class="note">[LIST THE SHIPS AND CREW ROLES YOUR NAVY USES.]</p>-->
-    <!--</div>-->
- <!-- </section>-->
+      <p class="note">[LIST THE SHIPS AND CREW ROLES YOUR NAVY USES.]</p>
+    </div>
+  </section>
 
   <section>
     <div class="wrap">
@@ -101,6 +106,7 @@
 
 <script src="config.js"></script>
 <script src="auth.js"></script>
+<script src="site.js"></script>
 <script src="fleet.js"></script>
 </body>
 </html>

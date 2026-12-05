@@ -25,9 +25,14 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a href="index.html">HOME</a>
-      <a href="navy.html">NAVY</a>
-      <a href="army.html">ARMY</a>
-      <a href="logistics.html">LOGISTICS</a>
+      <details class="dd">
+        <summary>DIVISIONS</summary>
+        <div class="dd-menu">
+          <a href="navy.html">NAVY</a>
+          <a href="army.html">ARMY</a>
+          <a href="logistics.html">LOGISTICS</a>
+        </div>
+      </details>
       <a href="payouts.html">PAYOUTS</a>
       <a class="join" href="index.html#join">JOIN</a>
     </nav>
@@ -62,6 +67,27 @@
     </div>
   </section>
 
+  <section id="syncSection" hidden>
+    <div class="wrap">
+      <div class="panel" style="max-width:900px">
+        <h3>IMPORT FROM RSI</h3>
+        <p class="help">RSI keeps your hangar private and the site never asks for your RSI password. Instead it reads your hangar from <a href="https://fleetyards.net" target="_blank" rel="noopener noreferrer">FleetYards</a>, a free community site that can import your RSI hangar.</p>
+        <ol class="help" style="margin:0 0 16px;padding-left:22px">
+          <li style="margin-bottom:6px">Import your RSI hangar into a FleetYards account (FleetYards offers a browser extension for this).</li>
+          <li style="margin-bottom:6px">In FleetYards, make your hangar public.</li>
+          <li>Enter your FleetYards username below and press Sync. Press it again whenever you buy new ships.</li>
+        </ol>
+        <div class="fields">
+          <div><label for="fyName">FleetYards username</label><input id="fyName" type="text" maxlength="40" autocomplete="off" spellcheck="false"></div>
+          <div><label for="fyDivision">Division for new ships</label>
+            <select id="fyDivision"><option value="">None (choose later)</option><option>Navy</option><option>Army</option><option>Logistics</option></select></div>
+        </div>
+        <div class="actions"><button type="button" class="btn solid" id="syncBtn">SYNC MY HANGAR</button></div>
+        <p class="msg" id="syncMsg" role="status"></p>
+      </div>
+    </div>
+  </section>
+
   <section style="padding-bottom:80px">
     <div class="wrap">
       <h2 id="listTitle">YOUR SHIPS</h2>
@@ -81,6 +107,7 @@
 
 <script src="config.js"></script>
 <script src="auth.js"></script>
+<script src="site.js"></script>
 <script src="hangar.js"></script>
 </body>
 </html>

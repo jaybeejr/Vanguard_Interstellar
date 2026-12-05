@@ -45,12 +45,31 @@
 
   function cell(tr, text) { var c = document.createElement('td'); c.textContent = text; tr.appendChild(c); }
 
+  // Pick which division page a ship is shown on.
+  function divisionCell(tr, s) {
+    var td = document.createElement('td'), sel = document.createElement('select');
+    sel.setAttribute('aria-label', 'Division for ' + s.ship);
+    [['', 'None'], ['Navy', 'Navy'], ['Army', 'Army'], ['Logistics', 'Logistics']].forEach(function (o) {
+      var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op);
+    });
+    sel.value = s.division || '';
+    sel.addEventListener('change', function () {
+      var v = sel.value; sel.disabled = true;
+      persist(list.map(function (x) { return x.id === s.id ? Object.assign({}, x, { division: v }) : x; })).then(function (ok) {
+        sel.disabled = false;
+        if (!ok) { sel.value = s.division || ''; return; }
+        say('Moved ' + s.ship + ' to ' + (v || 'no division') + '.'); render();
+      });
+    });
+    td.appendChild(sel); tr.appendChild(td);
+  }
+
   function render() {
     var body = $('#ships');
     body.innerHTML = '';
     list.forEach(function (s) {
       var tr = document.createElement('tr');
-      cell(tr, s.ship); cell(tr, s.nick || ''); cell(tr, s.division || ''); cell(tr, s.notes || '');
+      cell(tr, s.ship); cell(tr, s.nick || ''); divisionCell(tr, s); cell(tr, s.notes || (s.source === 'fleetyards' ? 'Imported from FleetYards' : ''));
       var act = document.createElement('td');
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'btn small'; b.textContent = 'Remove';
@@ -84,6 +103,23 @@
     });
   });
 
+  // ----- import from FleetYards (needs the bot service) -----
+  $('#syncSection').hidden = !API;
+  $('#syncBtn').addEventListener('click', function () {
+    var name = $('#fyName').value.trim(), msg = $('#syncMsg'), btn = $('#syncBtn');
+    if (!name) { msg.textContent = 'Enter your FleetYards username first.'; $('#fyName').focus(); return; }
+    var division = $('#fyDivision').value;
+    btn.disabled = true; msg.textContent = 'Reading your FleetYards hangar...';
+    service('/api/hangar/sync', { fleetyards: name, division: division }).then(function (res) {
+      btn.disabled = false;
+      if (!res.ok) { msg.textContent = res.error || 'Could not import your hangar.'; return; }
+      list = res.ships || []; render();
+      msg.textContent = 'Imported ' + res.imported + ' ships from FleetYards.' +
+        (res.truncated ? ' A hangar holds 100 ships, so the rest were left out.' : '') +
+        (division ? '' : ' Choose a division for each ship in the table below so it shows on that division\u2019s page.');
+    }).catch(function () { btn.disabled = false; msg.textContent = 'Could not reach the account service. Try again in a moment.'; });
+  });
+
   function start(u) {
     user = u;
     $('#hangarIntro').textContent = 'The ships on ' + u + '\u2019s account.';
@@ -95,6 +131,7 @@
     service('/api/hangar').then(function (res) {
       if (!res.ok) { say(res.error || 'Could not load your hangar.'); $('#empty').textContent = ''; return; }
       list = res.ships || []; render();
+      if (res.fleetyards && !$('#fyName').value) $('#fyName').value = res.fleetyards;
     }).catch(function () { say('Could not reach the account service. Try again in a moment.'); $('#empty').textContent = ''; });
   }
   window.addEventListener('vanguard-auth', function (e) { start(e.detail.username); });

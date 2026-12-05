@@ -24,7 +24,14 @@
       VANGUARD INTERSTELLAR
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="#divisions">DIVISIONS</a>
+      <details class="dd">
+        <summary>DIVISIONS</summary>
+        <div class="dd-menu">
+          <a href="navy.html">NAVY</a>
+          <a href="army.html">ARMY</a>
+          <a href="logistics.html">LOGISTICS</a>
+        </div>
+      </details>
       <a href="#about">ABOUT</a>
       <a href="payouts.html">PAYOUTS</a>
       <a class="join" href="#join">JOIN</a>
@@ -49,24 +56,28 @@
   <section id="divisions">
     <div class="wrap">
       <h2>THREE DIVISIONS. ONE FLEET.</h2>
-      <div class="cards">
-        <!-- EDIT: describe what each division actually does -->
-        <a class="card navy" href="navy.html">
+      <!-- EDIT: change each explanation to describe your own division. Photos go in the images folder as navy.jpg, army.jpg and logistics.jpg. -->
+      <article class="division navy">
+        <div class="photo"><img src="images/navy.jpg" data-base="images/navy" data-i="0" alt="NAVY division of Vanguard Interstellar" width="800" height="600" loading="lazy" onerror="divisionPhotoMissing(this)"></div>
+        <div class="info">
           <h3>NAVY</h3>
-          <p>Fleet operations, ship combat and escort.</p>
-          <span class="more">VIEW NAVY</span>
-        </a>
-        <a class="card army" href="army.html">
+          <p>The Navy is the backbone of our fleet. Pilots and crews fly escort, patrol and combat missions, from single-seat fighters up to multi-crew capital ships. Whether you want to dogfight, run interdiction or crew something big, there is a seat for you and training to get you there.</p>
+        </div>
+      </article>
+      <article class="division army reverse">
+        <div class="photo"><img src="images/army.jpg" data-base="images/army" data-i="0" alt="ARMY division of Vanguard Interstellar" width="800" height="600" loading="lazy" onerror="divisionPhotoMissing(this)"></div>
+        <div class="info">
           <h3>ARMY</h3>
-          <p>Ground and FPS operations, boarding and security.</p>
-          <span class="more">VIEW ARMY</span>
-        </a>
-        <a class="card logistics" href="logistics.html">
+          <p>The Army takes the fight to the ground. Squads run FPS operations on planets, moons and stations, board enemy ships, and secure bases and convoys. Expect disciplined small-unit tactics, clear comms and plenty of training before every op.</p>
+        </div>
+      </article>
+      <article class="division logistics">
+        <div class="photo"><img src="images/logistics.jpg" data-base="images/logistics" data-i="0" alt="LOGISTICS division of Vanguard Interstellar" width="800" height="600" loading="lazy" onerror="divisionPhotoMissing(this)"></div>
+        <div class="info">
           <h3>LOGISTICS</h3>
-          <p>Hauling, mining and supply that keeps the fleet running.</p>
-          <span class="more">VIEW LOGISTICS</span>
-        </a>
-      </div>
+          <p>Logistics keeps everything moving. Miners, salvagers and haulers gather the resources and credits that fund our fleet, run supplies to the front, and keep ships fuelled and repaired. If you like building something bigger than a single run, this is where you belong.</p>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -81,11 +92,11 @@
   <div id="join" class="join-banner">
     <h2>ENLIST WITH VANGUARD</h2>
     <!-- EDIT: your requirements -->
-    <p>[NO INGAME DUIs, 18+, DONT BE AN ASS TO OTHER PLAYERS]</p>
+    <p>[ADD YOUR REQUIREMENTS, E.G. MIC, AGE, TIME ZONE]</p>
     <div class="buttons" style="margin-top:0">
       <!-- EDIT: replace both # links with your real URLs -->
-      <a class="btn solid" href="https://robertsspaceindustries.com/en/orgs/VANSTELLAR">APPLY ON RSI</a>
-      <a class="btn" href="https://discord.gg/DtCtUm7KRn">JOIN OUR DISCORD</a>
+      <a class="btn solid" href="#">APPLY ON RSI</a>
+      <a class="btn" href="#">JOIN OUR DISCORD</a>
     </div>
   </div>
 </main>
@@ -96,5 +107,6 @@
 
 <script src="config.js"></script>
 <script src="auth.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
