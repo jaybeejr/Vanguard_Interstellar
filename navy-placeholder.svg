@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="NAVY placeholder">
+<rect width="800" height="600" fill="#141414"/>
+<polygon points="0,0 330,0 190,600 0,600" fill="#1d0809"/>
+<polygon points="800,0 800,600 560,600 690,0" fill="#1d0809"/>
+<polygon points="0,0 120,0 0,230" fill="#F03A47" opacity="0.55"/>
+<g transform="translate(400 215) scale(1.25) translate(-90 -92)">
+<polygon points="90,4 112,26 168,12 150,92 90,184 30,92 12,12 68,26" fill="#0A0A0A" stroke="#F03A47" stroke-width="7"/>
+<path d="M54 104 L90 78 L126 104 L126 122 L90 96 L54 122 Z" fill="#A3182A"/>
+<path d="M54 78 L90 52 L126 78 L126 96 L90 70 L54 96 Z" fill="#D1202F"/>
+<path d="M54 52 L90 26 L126 52 L126 70 L90 44 L54 70 Z" fill="#F03A47"/>
+</g>
+<text x="400" y="468" text-anchor="middle" font-family="Impact, 'Arial Narrow', sans-serif" font-size="74" letter-spacing="10" fill="#F2F2F2">NAVY</text>
+<text x="400" y="520" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#B8B8B8">Add your photo: images/navy.jpg</text>
+</svg>
