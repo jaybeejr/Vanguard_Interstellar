@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations | Vanguard Interstellar</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Teko:wght@500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="needs-auth" data-auth="gate">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Vanguard Interstellar home">
+      <svg viewBox="-10 -14 200 215" aria-hidden="true">
+        <polygon points="90,4 112,26 168,12 150,92 90,184 30,92 12,12 68,26" fill="#0A0A0A" stroke="#D1202F" stroke-width="8"/>
+        <path d="M54 104 L90 78 L126 104 L126 122 L90 96 L54 122 Z" fill="#A3182A"/>
+        <path d="M54 78 L90 52 L126 78 L126 96 L90 70 L54 96 Z" fill="#D1202F"/>
+        <path d="M54 52 L90 26 L126 52 L126 70 L90 44 L54 70 Z" fill="#F03A47"/>
+      </svg>
+      VANGUARD INTERSTELLAR
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">HOME</a>
+      <details class="dd">
+        <summary>DIVISIONS</summary>
+        <div class="dd-menu">
+          <a href="navy.html">NAVY</a>
+          <a href="logistics.html">LOGISTICS</a>
+        </div>
+      </details>
+      <a href="ops.html" aria-current="page">OPS</a>
+      <a href="payouts.html">PAYOUTS</a>
+      <a class="join" href="index.html#join">JOIN</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-hero">
+    <div class="wrap">
+      <h1>OPERATIONS</h1>
+      <p>Create an op, then sign up as a pilot or as crew. Pilots pick their ship; crew pick a role and a pilot to fly with.</p>
+    </div>
+  </div>
+
+  <section id="needsService" hidden>
+    <div class="wrap">
+      <div class="panel" style="max-width:640px">
+        <h3>NOT AVAILABLE YET</h3>
+        <p style="margin:0;color:var(--gray)">Operations are shared between members, so they need the Discord bot service turned on in config.js (verifyApi).</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="opsContent">
+    <section>
+      <div class="wrap">
+        <details class="panel" id="createPanel" style="max-width:900px">
+          <summary class="op-summary">CREATE AN OP</summary>
+          <form id="createForm" autocomplete="off" style="margin-top:16px">
+            <div class="fields">
+              <div><label for="opName">Op name</label><input id="opName" type="text" maxlength="80" required placeholder="e.g. Friday fleet patrol"></div>
+              <div><label for="opDivision">Division</label>
+                <select id="opDivision"><option>Joint</option><option>Navy</option><option>Logistics</option></select></div>
+              <div><label for="opWhen">Start (your local time)</label><input id="opWhen" type="datetime-local" required></div>
+              <div><label for="opStaging">Staging location</label><input id="opStaging" type="text" maxlength="80" placeholder="e.g. Stanton Gateway (Nyx)"></div>
+              <div style="grid-column:1/-1"><label for="opNotes">Briefing / notes</label><input id="opNotes" type="text" maxlength="300" placeholder="What are we doing, what to bring, comms channel"></div>
+            </div>
+            <div class="actions"><button type="submit" class="btn solid">CREATE OP</button></div>
+          </form>
+        </details>
+        <p class="msg" id="msg" role="status"></p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>UPCOMING OPS</h2>
+        <div class="actions" style="margin:0 0 16px"><button type="button" class="btn small" id="refreshBtn">REFRESH</button></div>
+        <div id="upcoming"></div>
+        <p class="help" id="empty" style="margin-top:12px"></p>
+      </div>
+    </section>
+
+    <section style="padding-bottom:80px" id="pastSection" hidden>
+      <div class="wrap">
+        <h2>RECENT OPS</h2>
+        <div id="past"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  Vanguard Interstellar &middot; A Star Citizen organization. Unofficial fan site; Star Citizen&reg; is a trademark of Cloud Imperium Rights LLC.
+</footer>
+
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="site.js"></script>
+<script src="ops.js"></script>
+</body>
+</html>
