@@ -49,7 +49,7 @@
   function divisionCell(tr, s) {
     var td = document.createElement('td'), sel = document.createElement('select');
     sel.setAttribute('aria-label', 'Division for ' + s.ship);
-    [['', 'None'], ['Navy', 'Navy'], ['Army', 'Army'], ['Logistics', 'Logistics']].forEach(function (o) {
+    [['', 'None'], ['Navy', 'Navy'], ['Logistics', 'Logistics']].forEach(function (o) {
       var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op);
     });
     sel.value = s.division || '';

@@ -29,7 +29,6 @@
         <summary>DIVISIONS</summary>
         <div class="dd-menu">
           <a href="navy.html">NAVY</a>
-          <a href="army.html">ARMY</a>
           <a href="logistics.html">LOGISTICS</a>
         </div>
       </details>
@@ -56,7 +55,7 @@
             <div><label for="ship">Ship</label><input id="ship" type="text" list="shipList" maxlength="60" required placeholder="e.g. MOLE"></div>
             <div><label for="nick">Ship name (optional)</label><input id="nick" type="text" maxlength="40"></div>
             <div><label for="div">Division (shows on that page)</label>
-              <select id="div"><option value="">None</option><option>Navy</option><option>Army</option><option>Logistics</option></select></div>
+              <select id="div"><option value="">None</option><option>Navy</option><option>Logistics</option></select></div>
             <div><label for="notes">Notes (optional)</label><input id="notes" type="text" maxlength="200" placeholder="e.g. insured, open for ops"></div>
           </div>
           <div class="actions"><button type="submit" class="btn solid">ADD TO HANGAR</button></div>
@@ -80,7 +79,7 @@
         <div class="fields">
           <div><label for="fyName">FleetYards username</label><input id="fyName" type="text" maxlength="40" autocomplete="off" spellcheck="false"></div>
           <div><label for="fyDivision">Division for new ships</label>
-            <select id="fyDivision"><option value="">None (choose later)</option><option>Navy</option><option>Army</option><option>Logistics</option></select></div>
+            <select id="fyDivision"><option value="">None (choose later)</option><option>Navy</option><option>Logistics</option></select></div>
         </div>
         <div class="actions"><button type="button" class="btn solid" id="syncBtn">SYNC MY HANGAR</button></div>
         <p class="msg" id="syncMsg" role="status"></p>

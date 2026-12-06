@@ -79,7 +79,6 @@
   /* ---------- Division sub pages ---------- */
   .nav a[aria-current="page"] { color: var(--red-bright); }
   .navy-page { --accent: var(--red-bright); }
-  .army-page { --accent: var(--red); }
   .logistics-page { --accent: var(--red-dark); }
   .page-hero { position: relative; overflow: hidden; padding: 80px 0 70px; border-bottom: 2px solid var(--accent); }
   .page-hero::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 320px; background: var(--slash); clip-path: polygon(0 0, 100% 0, 40% 100%, 0 100%); }
@@ -192,7 +191,6 @@
   /* ---------- Home page: one row per division, with a photo ---------- */
   .division { display: grid; grid-template-columns: 1fr 1fr; background: var(--panel); border-top: 6px solid var(--accent); margin-bottom: 32px; overflow: hidden; }
   .division.navy { --accent: var(--red-bright); }
-  .division.army { --accent: var(--red); }
   .division.logistics { --accent: var(--red-dark); }
   .division .photo { background: #0f0f0f; min-height: 300px; }
   .division .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
