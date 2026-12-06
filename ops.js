@@ -24,6 +24,15 @@
     if (body) { opts.method = 'POST'; opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
     return fetch(API + path, opts).then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Unexpected reply from the account service.' }; }); });
   }
+  function notifyNote(code) {
+    var m = {
+      'not-configured': ' Discord was not notified: OPS_WEBHOOK_URL is not set on the bot service.',
+      'bad-url': ' Discord was not notified: OPS_WEBHOOK_URL is not a valid Discord webhook link.',
+      'discord-error': ' Discord did not accept the notice. The webhook may have been deleted.',
+      'rate': ' Discord notice skipped (too many in a minute).'
+    };
+    return m[code] || '';
+  }
   function offline() { say('Could not reach the account service. Try again in a moment.'); }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -213,8 +222,8 @@
         go.disabled = false;
         if (!res.ok) { say(res.error || 'Could not join that op.'); if (/seats|pilot/i.test(res.error || '')) refresh(); return; }
         replaceOp(res.op); render();
-        say(body.type === 'pilot' ? 'You are flying ' + body.ship + ' on ' + o.name + '.'
-          : 'You joined ' + o.name + ' as ' + body.role + (body.pilot ? ' with ' + body.pilot + '.' : ', not placed yet.'));
+        say((body.type === 'pilot' ? 'You are flying ' + body.ship + ' on ' + o.name + '.'
+          : 'You joined ' + o.name + ' as ' + body.role + (body.pilot ? ' with ' + body.pilot + '.' : ', not placed yet.')) + notifyNote(res.notify));
       }).catch(function () { go.disabled = false; offline(); });
     });
     d.appendChild(form);
@@ -291,7 +300,7 @@
       replaceOp(res.op); render();
       $('#opName').value = ''; $('#opStaging').value = ''; $('#opNotes').value = '';
       $('#createPanel').open = false;
-      say('Created ' + res.op.name + '. Sign up below as a pilot or crew.');
+      say('Created ' + res.op.name + '. Sign up below as a pilot or crew.' + notifyNote(res.notify));
     }).catch(function () { btn.disabled = false; offline(); });
   });
   $('#refreshBtn').addEventListener('click', refresh);
