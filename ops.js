@@ -26,7 +26,7 @@
   }
   function notifyNote(code) {
     var m = {
-      'not-configured': ' Discord was not notified: OPS_WEBHOOK_URL is not set on the bot service.',
+      'not-configured': ' Discord was not notified: no webhook is set for this division on the bot service.',
       'bad-url': ' Discord was not notified: OPS_WEBHOOK_URL is not a valid Discord webhook link.',
       'discord-error': ' Discord did not accept the notice. The webhook may have been deleted.',
       'rate': ' Discord notice skipped (too many in a minute).'
