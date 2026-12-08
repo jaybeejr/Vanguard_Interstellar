@@ -255,12 +255,12 @@
     card.appendChild(roster(o, isHost && !past));
     if (!past) card.appendChild(joinForm(o, mine));
     if (isHost) {
-      var del = el('button', 'btn small', 'DELETE OP'); del.type = 'button';
+      var del = el('button', 'btn small', 'END OP'); del.type = 'button';
       del.addEventListener('click', function () {
-        if (!confirm('Delete "' + o.name + '" for everyone?')) return;
+        if (!confirm('End "' + o.name + '"? This posts the roster overview to Discord and removes the op for everyone.')) return;
         service('/api/ops/delete', { id: o.id }).then(function (res) {
-          if (!res.ok) { say(res.error || 'Could not delete that op.'); return; }
-          ops = ops.filter(function (x) { return x.id !== o.id; }); render(); say('Deleted ' + o.name + '.');
+          if (!res.ok) { say(res.error || 'Could not end that op.'); return; }
+          ops = ops.filter(function (x) { return x.id !== o.id; }); render(); say('Ended ' + o.name + '.' + notifyNote(res.notify));
         }).catch(offline);
       });
       var a = el('div', 'actions'); a.appendChild(del); card.appendChild(a);
