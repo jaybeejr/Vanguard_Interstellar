@@ -20,15 +20,27 @@
       var rows = res && res.ok && res.divisions && res.divisions[division];
       if (!rows) { note('Ships could not be loaded right now.'); return; }
       if (!rows.length) { note('No ships listed yet. Members add theirs in My Hangar and choose ' + division + '.'); return; }
-      var ul = document.createElement('ul'); ul.className = 'list';
-      rows.forEach(function (row) {
-        var li = document.createElement('li');
-        var s = document.createElement('strong'); s.textContent = row.ship;
-        li.appendChild(s);
-        li.appendChild(document.createTextNode(row.players.join(', ')));
-        ul.appendChild(li);
+      // Group the ships by class (see shipclasses.js), one heading per class.
+      var classOf = window.vanguardShipClass || function () { return 'Ships'; };
+      var order = window.vanguardShipClassOrder || ['Ships'];
+      var groups = {};
+      rows.forEach(function (row) { var c = classOf(row.ship); (groups[c] = groups[c] || []).push(row); });
+      box.innerHTML = '';
+      order.concat(Object.keys(groups).filter(function (c) { return order.indexOf(c) === -1; })).forEach(function (c) {
+        if (!groups[c]) return;
+        var h = document.createElement('h3'); h.className = 'classhead';
+        h.textContent = c + ' (' + groups[c].length + ')';
+        box.appendChild(h);
+        var ul = document.createElement('ul'); ul.className = 'list';
+        groups[c].forEach(function (row) {
+          var li = document.createElement('li');
+          var s = document.createElement('strong'); s.textContent = row.ship;
+          li.appendChild(s);
+          li.appendChild(document.createTextNode(row.players.join(', ')));
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
       });
-      box.innerHTML = ''; box.appendChild(ul);
     })
     .catch(function () { note('Ships could not be loaded right now.'); });
 })();
