@@ -4,21 +4,13 @@
   var $ = function (s) { return document.querySelector(s); };
   var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
   var fmtScu = function (n) { return n.toLocaleString('en-US', { maximumFractionDigits: 2 }); };
-  var scuIn = 0, scuOut = 0;
+  var scuOut = 0;
+  var UNITS_PER_SCU = 100; // refined ore is entered as units: 1 SCU = 100 units
   var FUEL_PCT = 5; // fuel, repairs and other costs are always this % of total income
   var COMMANDER_SHARES = 1; // the commander's share, set here by leadership (not shown or editable on the page)
   // Shares each seat earns. Leadership can change these (for example 0.5 for box jocks).
-  var ROLE_SHARES = { laser: 1, salvage: 1, boxjock: 1 };
+  var ROLE_SHARES = { laser: 1, scout: 1, salvage: 1, boxjock: 1 };
   var VEHICLE_NAMES = { mole: 'MOLE', reclaimer: 'Reclaimer', other: 'Other' };
-  var TRADE = 'https://sc-trade.tools/';
-  // SC Trade Tools spells this one differently from the in-game name.
-  var SLUGS = { quantanium: 'Quantainium', quantainium: 'Quantainium' };
-  function lookupUrl(name) {
-    var n = (name || '').trim();
-    if (!n) return TRADE;
-    var slug = SLUGS[n.toLowerCase()] || (n.charAt(0).toUpperCase() + n.slice(1));
-    return TRADE + 'commodities/' + encodeURIComponent(slug);
-  }
   var num = function (v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n : 0; };
   var last = { crew: [] };
 
@@ -37,10 +29,11 @@
     var tr = document.createElement('tr');
     tr.innerHTML =
       '<td data-label="Material"><input type="text" list="' + listId + '" data-f="name" aria-label="Material name"></td>' +
-      '<td data-label="' + (mining ? 'SCU mined' : 'SCU') + '"><input type="number" min="0" step="any" inputmode="decimal" data-f="qty" aria-label="Amount in SCU"></td>' +
-      (mining ? '<td data-label="Refinery loss (SCU)"><input type="number" min="0" step="any" inputmode="decimal" data-f="loss" aria-label="Refinery loss in SCU"></td>' : '') +
+      (mining
+        ? '<td data-label="Units after refining"><input type="number" min="0" step="any" inputmode="decimal" data-f="units" aria-label="Units after refining (100 units = 1 SCU)"></td>'
+        : '<td data-label="SCU"><input type="number" min="0" step="any" inputmode="decimal" data-f="qty" aria-label="Amount in SCU"></td>') +
       '<td data-label="Price / SCU"><input type="number" min="0" step="any" inputmode="decimal" data-f="price" aria-label="Price per SCU in aUEC">' +
-      (mining ? '<a class="lookup" data-lookup tabindex="-1" title="Open this material on SC Trade Tools" href="' + TRADE + '" target="_blank" rel="noopener noreferrer">Check price</a>' : '') + '</td>' +
+      '</td>' +
       '<td class="line" data-label="Total">0</td>' + RM;
     $('#' + tbodyId).appendChild(tr);
   }
@@ -57,10 +50,10 @@
   function sumTable(id) {
     var total = 0;
     document.querySelectorAll('#' + id + ' tr').forEach(function (tr) {
-      var qty = num(tr.querySelector('[data-f=qty]').value);
-      var lossEl = tr.querySelector('[data-f=loss]');
-      var sell = lossEl ? Math.max(0, qty - num(lossEl.value)) : qty;
-      if (lossEl) { scuIn += qty; scuOut += sell; }
+      // Mining is entered as refined units (100 units = 1 SCU); salvage is entered in SCU.
+      var unitsEl = tr.querySelector('[data-f=units]');
+      var sell = unitsEl ? num(unitsEl.value) / UNITS_PER_SCU : num(tr.querySelector('[data-f=qty]').value);
+      if (unitsEl) scuOut += sell;
       var line = sell * num(tr.querySelector('[data-f=price]').value);
       tr.querySelector('.line').textContent = fmt(line);
       total += line;
@@ -86,7 +79,7 @@
     function seats(type, role) {
       document.querySelectorAll('[data-seat="' + type + '"]').forEach(function (i) { add(i.value, ROLE_SHARES[type], role); });
     }
-    if (v === 'mole') seats('laser', 'Laser');
+    if (v === 'mole') { seats('laser', 'Laser'); seats('scout', 'Scout'); }
     else if (v === 'reclaimer') { seats('salvage', 'Salvage'); seats('boxjock', 'Box jock'); }
     else if (v === 'other') {
       document.querySelectorAll('#crewRows tr').forEach(function (tr) {
@@ -110,7 +103,7 @@
   }
 
   function recalc() {
-    scuIn = 0; scuOut = 0;
+    scuOut = 0;
     var mining = $('#panelMining').hidden ? 0 : sumTable('miningRows');
     var salvage = $('#panelSalvage').hidden ? 0 : sumTable('salvageRows');
     var gross = mining + salvage;
@@ -128,7 +121,7 @@
     crew.forEach(function (c) { c.amount = shares > 0 ? dist * c.shares / shares : 0; });
     last.crew = crew;
 
-    $('#rScu').textContent = fmtScu(scuOut) + ' of ' + fmtScu(scuIn) + ' SCU';
+    $('#rScu').textContent = fmtScu(scuOut) + ' SCU';
     $('#rMining').textContent = fmt(mining);
     $('#rSalvage').textContent = fmt(salvage);
     $('#rGross').textContent = fmt(gross);
@@ -205,6 +198,7 @@
     addCrew('', 1); addCrew('', 1);
     document.querySelectorAll('[data-seat]').forEach(function (i) { i.value = ''; });
     $('#saveMsg').textContent = '';
+    if ($('#opPick')) $('#opPick').value = '';
     recalc();
   }
 
@@ -252,10 +246,6 @@
   root.addEventListener('input', function (e) {
     var t = e.target;
     autoGrow(t);
-    if (t.matches && t.matches('[data-f=name]')) {
-      var a = t.closest('tr').querySelector('[data-lookup]');
-      if (a) a.href = lookupUrl(t.value);
-    }
     recalc();
   });
   root.addEventListener('click', function (e) {
@@ -269,6 +259,11 @@
   $('#savePayouts').addEventListener('click', savePayouts);
   $('#resetCalc').addEventListener('click', reset);
   $('#opDate').value = new Date().toISOString().slice(0, 10);
+  // Pick an op that is going on: fills in its name and date.
+  if (window.vanguardOps) window.vanguardOps.attach({
+    select: $('#opPick'), wrap: $('#opPickWrap'),
+    onPick: function (op, x) { $('#opName').value = op.name; $('#opDate').value = x.date; }
+  });
   try { $('#payerName').value = localStorage.getItem('vanguardPayer') || ''; } catch (e) {}
   try { var sv = localStorage.getItem('vanguardVehicle'); if (sv) $('#vehicle').value = sv; } catch (e) {}
   applyVehicle();

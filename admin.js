@@ -171,10 +171,48 @@
   function loadServerPayouts() {
     srvFetch('/api/admin/payouts').then(function (res) {
       if (!res.ok) { say('#msg', res.error || 'Could not load payouts.'); return; }
-      items = res.payouts || []; serverArchived = res.archived || 0; render();
+      items = res.payouts || []; serverArchived = res.archived || 0; render(); renderPasses();
     }).catch(function () { say('#msg', 'Could not reach the account service.'); });
   }
+  // ---------- operations passes ----------
+  function renderPasses() {
+    var sec = $('#passSection');
+    if (!API) { sec.hidden = true; return; }
+    sec.hidden = false;
+    var body = $('#passes'); body.innerHTML = '';
+    var now = Date.now(), day = function (ms) { return ms ? new Date(ms).toISOString().slice(0, 10) : ''; };
+    function status(a) { return a.passEnded ? 'ENDED' : (!a.passExpires || now > a.passExpires ? 'EXPIRED' : 'ACTIVE'); }
+    var list = (srvAccounts || []).filter(function (a) { return a.pass; });
+    list.sort(function (a, b) {
+      var x = status(a) === 'ACTIVE' ? 0 : 1, y = status(b) === 'ACTIVE' ? 0 : 1;
+      return x - y || (b.passStarted || 0) - (a.passStarted || 0);
+    });
+    list.forEach(function (a) {
+      var st = status(a), tr = document.createElement('tr');
+      var owed = 0;
+      items.forEach(function (x) { if (!x.commander && !x.paid && String(x.player).toLowerCase() === String(a.username).toLowerCase()) owed += x.amount; });
+      td(tr, a.username); td(tr, a.discordName || '');
+      var c = document.createElement('td'), tag = document.createElement('span');
+      tag.className = 'tag' + (st === 'ACTIVE' ? '' : ' paid'); tag.textContent = st; c.appendChild(tag); tr.appendChild(c);
+      td(tr, day(a.passStarted));
+      td(tr, st === 'ENDED' ? 'Ended ' + day(a.passEnded) : day(a.passExpires));
+      td(tr, fmt(owed) + ' aUEC', 'num');
+      var act = document.createElement('td');
+      if (st === 'ACTIVE') {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'btn small'; b.textContent = 'End pass';
+        b.addEventListener('click', function () {
+          if (!confirm('End the pass for ' + a.username + '? They will be signed out.')) return;
+          srvFetch('/api/admin/pass/end', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: a.username }) })
+            .then(function (res) { if (res.ok) loadServerAccounts('Ended the pass for ' + a.username + '.'); else say('#msg', res.error || 'Could not end that pass.'); });
+        });
+        act.appendChild(b);
+      }
+      tr.appendChild(act); body.appendChild(tr);
+    });
+    $('#passesEmpty').textContent = list.length ? '' : (srvAccounts ? 'No operations passes yet.' : 'Enter your admin key and press Load accounts.');
+  }
   function renderServerAccounts() {
+    renderPasses();
     var hs = read('vanguardHangars', {}); if (!hs || typeof hs !== 'object') hs = {};
     var body = $('#accounts'); body.innerHTML = '';
     $('#sAccts').textContent = srvAccounts ? srvAccounts.length : '-';
@@ -183,7 +221,7 @@
     srvAccounts.forEach(function (a) {
       var tr = document.createElement('tr');
       var ships = Array.isArray(hs[String(a.username).toLowerCase()]) ? hs[String(a.username).toLowerCase()] : null;
-      td(tr, a.username); td(tr, 'Discord bot'); td(tr, a.discordName || '');
+      td(tr, a.username); td(tr, a.pass ? 'Operations pass' : 'Discord bot'); td(tr, a.discordName || '');
       td(tr, a.created ? new Date(a.created).toISOString().slice(0, 10) : '');
       td(tr, ships && ships.length ? ships.map(function (s) { return s.ship; }).join(', ') : 'On player device');
       var c = document.createElement('td'), b = document.createElement('button');

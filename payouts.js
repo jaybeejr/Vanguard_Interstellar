@@ -9,7 +9,7 @@
   var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
 
   var items = [];
-  var me = '', canManage = false, lastFetch = 0;
+  var me = '', canManage = false, isPass = false, lastFetch = 0;
   var recent = {}, overrides = {}; // keep fresh changes on screen for 2 minutes while the shared list catches up
   var HOLD = 2 * 60 * 1000;
 
@@ -84,6 +84,9 @@
       if (!res.ok) { say(res.error || 'Could not load payouts.'); $('#empty').textContent = ''; return; }
       lastFetch = Date.now();
       me = res.me || me; canManage = !!res.canManage;
+      isPass = !!res.pass;
+      var addPanel = $('#addForm').closest('.panel'); if (addPanel) addPanel.hidden = isPass;
+      if (isPass) $('#payoutNote').textContent = 'You are signed in with an operations pass, so you only see your own payouts. Your pass ends once everything you are owed has been marked paid. After that, run /pass in Discord for a new one.';
       items = merge(res.payouts || []);
       render();
     }).catch(function () { say('Could not reach the account service. Try again in a moment.'); $('#empty').textContent = ''; });
@@ -273,6 +276,14 @@
     items = loadLocal(); sweepLocal(); render();
     setInterval(function () { sweepLocal(); render(); }, 60000);
   }
+  // Pick an op that is going on: fills in its name, date and division.
+  if (window.vanguardOps) window.vanguardOps.attach({
+    select: $('#opPick'), wrap: $('#opPickWrap'),
+    onPick: function (op, x) {
+      $('#op').value = op.name; $('#date').value = x.date;
+      $('#division').value = op.division === 'Navy' || op.division === 'Logistics' ? op.division : 'Other';
+    }
+  });
   window.addEventListener('vanguard-auth', function (e) { applyUser(e.detail.username); });
   if (window.vanguardUser) applyUser(window.vanguardUser);
 })();

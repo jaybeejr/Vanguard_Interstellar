@@ -67,6 +67,7 @@
             <div><label for="division">Division</label>
               <select id="division"><option>Logistics</option><option>Navy</option><option>Other</option></select></div>
             <div><label for="vehicleSel">Vehicle</label><select id="vehicleSel"><option value="">Not specified</option><option>MOLE</option><option>Reclaimer</option><option>Other</option></select></div>
+            <div id="opPickWrap" hidden><label for="opPick">Op happening now (optional)</label><select id="opPick"></select></div>
             <div><label for="op">Operation or note</label><input id="op" type="text"></div>
           </div>
           <p style="margin:16px 0 0"><label style="display:inline-flex;align-items:center;gap:10px"><input id="paidNow" type="checkbox" style="width:24px;min-height:24px"> Already paid</label></p>
@@ -126,6 +127,7 @@
 <script src="config.js"></script>
 <script src="auth.js"></script>
 <script src="site.js"></script>
+<script src="opselect.js"></script>
 <script src="payouts.js"></script>
 </body>
 </html>

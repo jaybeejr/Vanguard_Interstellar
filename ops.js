@@ -58,6 +58,7 @@
     service('/api/ops').then(function (res) {
       if (!res.ok) { say(res.error || 'Could not load ops.'); $('#empty').textContent = ''; return; }
       me = res.me || me; canManage = !!res.canManage; ops = res.ops || [];
+      $('#createPanel').hidden = !!res.pass; // operations passes can join ops but not create them
       render();
     }).catch(function () { offline(); $('#empty').textContent = ''; });
   }

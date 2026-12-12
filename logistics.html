@@ -64,13 +64,16 @@
   <section id="calculator">
     <div class="wrap">
       <h2>MINING AND SALVAGE CALCULATOR</h2>
-      <p class="help">Tip: press Enter or Tab to move to the next box. New rows appear on their own as you type, so you can fill everything in without clicking. Enter what you hauled and the current price per SCU. For mining, also enter how many SCU the refinery takes from each material; you are paid only for the SCU left after that loss. Prices change with each patch and location, so use the Check price link under each mining price to open that material on SC Trade Tools, then type the price in. Nothing here is saved unless you press Save to payout log.</p>
+      <p class="help">Tip: press Enter or Tab to move to the next box. New rows appear on their own as you type, so you can fill everything in without clicking. Enter what you hauled and the current price per SCU. For mining, enter the units you have after refining (100 units = 1 SCU); the calculator turns them into SCU for you. Prices change with each patch and location, so use the Check prices button below to open SC Trade Tools, then type the price in. Nothing here is saved unless you press Save to payout log.</p>
+      <div class="actions" style="margin:0 0 20px">
+        <a class="btn solid" id="checkPrices" href="https://sc-trade.tools/" target="_blank" rel="noopener noreferrer">CHECK PRICES</a>
+      </div>
       <div class="calc-grid">
         <div>
           <div class="panel" id="panelMining">
             <h3>MINING</h3>
-            <div class="tablewrap"><table class="fit"><colgroup><col style="width:26%"><col style="width:15%"><col style="width:17%"><col style="width:19%"><col style="width:15%"><col style="width:8%"></colgroup>
-              <thead><tr><th>Material</th><th>SCU mined</th><th>Refinery loss</th><th>Price / SCU</th><th class="num">Total</th><th><span class="sr-only">Remove</span></th></tr></thead>
+            <div class="tablewrap"><table class="fit"><colgroup><col style="width:30%"><col style="width:24%"><col style="width:22%"><col style="width:16%"><col style="width:8%"></colgroup>
+              <thead><tr><th>Material</th><th>Units after refining</th><th>Price / SCU</th><th class="num">Total</th><th><span class="sr-only">Remove</span></th></tr></thead>
               <tbody id="miningRows"></tbody>
             </table></div>
             <div class="actions"><button type="button" class="btn small" id="addOre">Add material</button></div>
@@ -104,11 +107,14 @@
             </div>
             <p class="help" id="vehicleHint" style="margin-top:12px">Choose a vehicle to set up the crew seats. You are the commander and are added automatically.</p>
             <div id="seatsMole" hidden>
-              <p class="help" style="margin-top:12px">MOLE: 1 commander seat (you) and 3 laser seats. Enter the username for each laser seat that is filled.</p>
+              <p class="help" style="margin-top:12px">MOLE: 1 commander seat (you) and 3 laser seats. Enter the username for each laser seat that is filled. Scouts who found the rock or kept watch are paid as part of the crew: add them below (optional).</p>
               <div class="fields">
                 <div><label for="laser1">Laser seat 1</label><input id="laser1" type="text" data-seat="laser"></div>
                 <div><label for="laser2">Laser seat 2</label><input id="laser2" type="text" data-seat="laser"></div>
                 <div><label for="laser3">Laser seat 3</label><input id="laser3" type="text" data-seat="laser"></div>
+                <div><label for="scout1">Scout 1 (optional)</label><input id="scout1" type="text" data-seat="scout"></div>
+                <div><label for="scout2">Scout 2 (optional)</label><input id="scout2" type="text" data-seat="scout"></div>
+                <div><label for="scout3">Scout 3 (optional)</label><input id="scout3" type="text" data-seat="scout"></div>
               </div>
             </div>
             <div id="seatsReclaimer" hidden>
@@ -133,7 +139,7 @@
         </div>
         <div class="panel" aria-live="polite">
           <h3>RESULTS</h3>
-          <div class="result"><span>Mining SCU sold (after refinery)</span><strong id="rScu">0</strong></div>
+          <div class="result"><span>Mining SCU (units after refining / 100)</span><strong id="rScu">0</strong></div>
           <div class="result"><span>Mining income</span><strong id="rMining">0</strong></div>
           <div class="result"><span>Salvage income</span><strong id="rSalvage">0</strong></div>
           <div class="result"><span>Total income</span><strong id="rGross">0</strong></div>
@@ -145,6 +151,7 @@
           <ul class="crewlist" id="crewResults"></ul>
           <div class="fields" style="margin-top:20px">
             <div><label for="payerName">Your username (who pays this out)</label><input id="payerName" type="text" required></div>
+            <div id="opPickWrap" hidden><label for="opPick">Op happening now (optional)</label><select id="opPick"></select></div>
             <div><label for="opName">Operation name</label><input id="opName" type="text" placeholder="e.g. Friday mining run"></div>
             <div><label for="opDate">Date</label><input id="opDate" type="date"></div>
           </div>
@@ -208,6 +215,7 @@
 <script src="auth.js"></script>
 <script src="site.js"></script>
 <script src="fleet.js"></script>
+<script src="opselect.js"></script>
 <script src="calc.js"></script>
 </body>
 </html>
